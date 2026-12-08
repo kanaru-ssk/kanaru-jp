@@ -17,7 +17,7 @@
 		"hono": "^4.13.23"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.9",
+		"@biomejs/biome": "^2.6.10",
 		"@cloudflare/vite-plugin": "^2.0.0-rc.6",
 		"cf": "^1.0.0-rc.7",
 		"typescript": "^7.0.2",
