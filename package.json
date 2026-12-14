@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "cf dev",
-    "build": "cf build && node scripts/ssg.mjs",
+    "build": "cf build && node scripts/ssg.ts",
     "check": "cf workers types && vp check",
     "fix": "cf workers types && vp check --fix",
     "test": "vp test run"
@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.3",
+    "@types/node": "^26.6.12",
     "cf": "^1.1.0",
     "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.2000",
     "vite-plus": "^1.10.0",
