@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "cf dev",
-    "build": "cf build && node scripts/ssg.ts",
+    "build": "cf build",
     "check": "cf workers types && vp check",
     "fix": "cf workers types && vp check --fix",
     "test": "vp test run"
