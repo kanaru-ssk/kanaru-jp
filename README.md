@@ -8,8 +8,7 @@ My personal website
 npm install
 npm run dev
 npm run build
+npm run check
+npm run fix
 npm test
-npm run lint
-npm run format
-npm run typecheck
 ```
