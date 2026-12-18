@@ -23,6 +23,17 @@ app.use(
   }),
 );
 app.use(csrf());
+app.use(async (c, next) => {
+  // Cloudflare sets this header; it is absent in local tests.
+  const ip = c.req.header("CF-Connecting-IP");
+  if (ip) {
+    const { success } = await c.env.RATE_LIMITER.limit({ key: ip });
+    if (!success) {
+      throw new HTTPException(429);
+    }
+  }
+  await next();
+});
 app.use(trimTrailingSlash({ alwaysRedirect: true }));
 
 app.get("/", homeHandler(LANG.ENGLISH));

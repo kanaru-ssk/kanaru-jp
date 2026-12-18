@@ -1,4 +1,4 @@
-import { defineConfig } from "cf/config";
+import { bindings, defineConfig } from "cf/config";
 import * as entrypoint from "./app/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
@@ -18,6 +18,13 @@ export default defineConfig({
     workersDev: false,
     // Disables Version URLs, which also turns off workers.dev Preview URLs.
     previewUrls: false,
+    env: {
+      // Limits requests per client IP. The period can only be 10 or 60 seconds.
+      RATE_LIMITER: bindings.rateLimit({
+        namespace: "1001",
+        simple: { limit: 60, period: 60 },
+      }),
+    },
     observability: {
       enabled: true,
     },

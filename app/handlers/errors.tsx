@@ -17,6 +17,12 @@ export const errorHandler: ErrorHandler<AppEnv> = (err, c) => {
     );
     return c.html(<ErrorPage meta={meta} title="404 Not Found" message={message} />, 404);
   }
+  if (err instanceof HTTPException && err.status === 429) {
+    const message = "Too many requests. Please wait a moment and try again.";
+    return c.html(<ErrorPage meta={meta} title="429 Too Many Requests" message={message} />, 429, {
+      "Retry-After": "60",
+    });
+  }
   if (err instanceof HTTPException) {
     return c.html(<ErrorPage meta={meta} title={String(err.status)} />, err.status);
   }

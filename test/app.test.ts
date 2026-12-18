@@ -36,4 +36,18 @@ describe("app", () => {
     const res = await request("/");
     expect(res.headers.get("Content-Security-Policy")).toContain("script-src 'none'");
   });
+
+  it("同じ IP からのリクエストが多すぎると 429 を返す", async () => {
+    const headers = { "CF-Connecting-IP": "203.0.113.1" };
+    for (let i = 0; i < 60; i++) {
+      expect((await request("/", { headers })).status).toBe(200);
+    }
+    const res = await request("/", { headers });
+    expect(res.status).toBe(429);
+    expect(res.headers.get("Retry-After")).toBe("60");
+    expect(await res.text()).toContain("429 Too Many Requests");
+
+    const other = await request("/", { headers: { "CF-Connecting-IP": "203.0.113.2" } });
+    expect(other.status).toBe(200);
+  });
 });
