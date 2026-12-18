@@ -2,7 +2,6 @@ name: Test
 
 on:
   pull_request:
-  workflow_dispatch:
   workflow_call:
 
 permissions:
@@ -20,4 +19,5 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
-      - run: npm run build
+      - run: npx cf build
+      - run: npx cf deploy --prebuilt --dry-run
