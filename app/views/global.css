@@ -1,0 +1,40 @@
+@import "./reset.css";
+@import "./layout.css";
+@import "./components/profile.css";
+@import "./pages/home.css";
+
+/* デザイントークンと要素のスタイル */
+:root {
+  color-scheme: dark;
+  --bg: oklch(15% 0 0);
+  --bg-light: oklch(25% 0 0);
+  --text: oklch(90% 0 0);
+  --text-muted: oklch(70% 0 0);
+  font:
+    16px system-ui,
+    sans-serif;
+  line-height: 28px;
+}
+body {
+  background: linear-gradient(var(--bg-light), var(--bg));
+  color: var(--text);
+}
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+p {
+  margin-block: 1em;
+}
+a {
+  color: var(--text);
+  text-decoration: underline;
+}
+a:hover {
+  color: var(--text-muted);
+}
+@media (width >= 48rem) {
+  h1 {
+    font-size: 32px;
+  }
+}

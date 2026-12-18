@@ -1,0 +1,28 @@
+@scope (.layout) {
+  :scope {
+    display: flex;
+    flex-direction: column;
+    max-width: 768px;
+    min-height: 100svh;
+    margin: 0 auto;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+  }
+  .langs {
+    display: flex;
+    gap: 16px;
+  }
+  .main {
+    flex: 1;
+    padding: 20px;
+  }
+  .footer {
+    padding: 32px;
+    text-align: center;
+    font-size: 14px;
+  }
+}

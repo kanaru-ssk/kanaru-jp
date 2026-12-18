@@ -1,6 +1,6 @@
-import { CAREER_START_DATE } from "./constant";
-import { getDiffYear } from "./date";
-import { getDictionary, type Lang } from "./lang";
+import { CAREER_START_DATE } from "./constant.ts";
+import { getDiffYear } from "./date.ts";
+import { getDictionary, type Lang } from "./lang.ts";
 
 export type Meta = {
   lang: Lang;

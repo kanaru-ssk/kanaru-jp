@@ -1,0 +1,6 @@
+@scope (.home-page) {
+  .links {
+    display: flex;
+    gap: 16px;
+  }
+}
