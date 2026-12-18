@@ -27,4 +27,4 @@ npm test
 npm run build
 ```
 
-Merging into main deploys the app. Opening or updating a pull request deploys a preview named `pr-<number>`, and closing or merging it deletes the preview. Set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the repository secrets.
+Merging into main deploys the app. Opening or updating a pull request deploys a preview to `pr-<number>.preview.kanaru.jp`, and closing or merging it deletes the preview. Set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the repository secrets.
