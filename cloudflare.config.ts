@@ -9,9 +9,15 @@ export default defineConfig({
     assets: {
       htmlHandling: "drop-trailing-slash",
     },
-    domains: ["kanaru.jp", "www.kanaru.jp"],
+    domains: [
+      "kanaru.jp",
+      "www.kanaru.jp",
+      // Serves Previews on pr-<number>.preview.kanaru.jp.
+      { hostname: "preview.kanaru.jp", production: false, previews: true },
+    ],
     workersDev: false,
-    previewUrls: true,
+    // Disables Version URLs, which also turns off workers.dev Preview URLs.
+    previewUrls: false,
     observability: {
       enabled: true,
     },
