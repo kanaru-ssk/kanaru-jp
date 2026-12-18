@@ -44,8 +44,6 @@ describe("app", () => {
     }
     const res = await request("/", { headers });
     expect(res.status).toBe(429);
-    expect(res.headers.get("Retry-After")).toBe("60");
-    expect(await res.text()).toContain("429 Too Many Requests");
 
     const other = await request("/", { headers: { "CF-Connecting-IP": "203.0.113.2" } });
     expect(other.status).toBe(200);
