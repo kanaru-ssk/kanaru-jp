@@ -72,7 +72,7 @@ export function Layout({ meta: { lang, title, descriptions, noindex }, children 
           </header>
           <main class="main">{children}</main>
           <footer class="footer">
-            &copy; {new Date().getFullYear()} {title}
+            &copy; {new Date().getFullYear()} {title} (preview test)
           </footer>
         </body>
       </html>
