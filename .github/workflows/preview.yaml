@@ -1,17 +1,30 @@
 name: Preview
 
 on:
-  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
 
 permissions:
   contents: read
 
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+  WORKER_NAME: kanaru-jp
+
 jobs:
-  preview:
+  deploy:
+    # Secrets are not passed to pull requests from forks or Dependabot.
+    if: >-
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
@@ -19,4 +32,35 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
-      - run: npx cf previews deploy
+      - name: Deploy preview
+        run: |
+          npx cf previews deploy --preview-name "$PREVIEW_NAME" > "$RUNNER_TEMP/preview.json"
+          url=$(jq -r '.preview_urls[0] // empty' "$RUNNER_TEMP/preview.json")
+          echo "::notice title=Preview URL::${url:-none}"
+          echo "Preview \`$PREVIEW_NAME\`: ${url:-no URL}" >> "$GITHUB_STEP_SUMMARY"
+
+  delete:
+    if: >-
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Delete preview
+        run: |
+          # A preview may not exist, e.g. when its deploy failed or was cancelled.
+          if npx cf previews delete "$PREVIEW_NAME" --worker "$WORKER_NAME" --force > "$RUNNER_TEMP/delete.log" 2>&1; then
+            cat "$RUNNER_TEMP/delete.log"
+          elif grep -qiE 'not found|404|10007' "$RUNNER_TEMP/delete.log"; then
+            cat "$RUNNER_TEMP/delete.log"
+            echo "Preview $PREVIEW_NAME does not exist"
+          else
+            cat "$RUNNER_TEMP/delete.log"
+            exit 1
+          fi
