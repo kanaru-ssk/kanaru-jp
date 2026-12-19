@@ -1,5 +1,4 @@
 import { Hono } from "hono";
-import { csrf } from "hono/csrf";
 import { HTTPException } from "hono/http-exception";
 import { secureHeaders } from "hono/secure-headers";
 import { disableSSG } from "hono/ssg";
@@ -22,7 +21,6 @@ app.use(
     },
   }),
 );
-app.use(csrf());
 app.use(async (c, next) => {
   const ip = c.req.header("CF-Connecting-IP");
   if (ip) {
