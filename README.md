@@ -6,14 +6,18 @@ My personal website
 
 ```
 app/
-├── index.ts          # all routes and middlewares
-├── handlers/
-├── lib/
-└── views/
-    ├── layout.tsx
-    ├── global.css    # design tokens, element styles and @imports of all CSS
-    ├── components/
-    └── pages/
+├── index.ts              # Worker entry point
+├── http/
+│   ├── app.ts            # all routes and middlewares
+│   ├── factory.ts        # Env type and handler / middleware factories
+│   ├── handlers/         # one endpoint per file; pages go in page/
+│   ├── middleware/
+│   └── views/
+│       ├── layout.tsx
+│       ├── global.css    # design tokens, element styles and @imports of all CSS
+│       ├── components/
+│       └── pages/
+└── lib/
 ```
 
 ## development

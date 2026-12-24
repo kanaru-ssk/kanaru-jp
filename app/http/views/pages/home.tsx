@@ -1,5 +1,5 @@
-import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "../../lib/constant.ts";
-import type { Meta } from "../../lib/meta.ts";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "../../../lib/constant.ts";
+import type { Meta } from "../../../lib/meta.ts";
 import { Profile } from "../components/profile.tsx";
 import { Layout } from "../layout.tsx";
 

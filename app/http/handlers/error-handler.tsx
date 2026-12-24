@@ -1,8 +1,8 @@
 import type { ErrorHandler } from "hono";
 import { HTTPException } from "hono/http-exception";
 import type { AppEnv } from "../factory.ts";
-import { DEFAULT_LANG } from "../lib/lang.ts";
-import { getMeta } from "../lib/meta.ts";
+import { DEFAULT_LANG } from "../../lib/lang.ts";
+import { getMeta } from "../../lib/meta.ts";
 import { ErrorPage } from "../views/pages/error.tsx";
 
 export const errorHandler: ErrorHandler<AppEnv> = (err, c) => {

@@ -1,8 +1,8 @@
 import { raw } from "hono/html";
 import type { Child } from "hono/jsx";
-import { BASE_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, NOTE_URL, X_URL } from "../lib/constant.ts";
-import { DEFAULT_LANG, LANG, LANGS } from "../lib/lang.ts";
-import type { Meta } from "../lib/meta.ts";
+import { BASE_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, NOTE_URL, X_URL } from "../../lib/constant.ts";
+import { DEFAULT_LANG, LANG, LANGS } from "../../lib/lang.ts";
+import type { Meta } from "../../lib/meta.ts";
 import { Logo } from "./components/logo.tsx";
 import globalHref from "./global.css?url";
 
