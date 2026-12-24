@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { getDiffYear } from "../app/lib/date.ts";
+import { describe, expect, it } from "vite-plus/test";
+import { getDiffYear } from "./date.ts";
 
 describe("getDiffYear", () => {
   const start = new Date("2021-02");

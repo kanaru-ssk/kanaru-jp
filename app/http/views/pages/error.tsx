@@ -1,5 +1,5 @@
 import type { Child } from "hono/jsx";
-import type { Meta } from "../../lib/meta.ts";
+import type { Meta } from "../../../lib/meta.ts";
 import { Profile } from "../components/profile.tsx";
 import { Layout } from "../layout.tsx";
 
